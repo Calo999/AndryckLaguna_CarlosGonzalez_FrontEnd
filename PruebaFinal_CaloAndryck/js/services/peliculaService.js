@@ -1,12 +1,28 @@
-const API_URL = 'jdbc:oracle:thin:@localhost:1521:XE?useUnicode=true&characterEncoding=UTF-8'
+const API_URL = "http://localhost:8081/api/category";
 
-async function AgregarPelicula(){
-    
+export async function getPeliculas(){
+    const res = await fetch(`${API_URL}/getDataPeliculas`);
+    return res.json();
 }
 
-async function EliminarPelicula() {   
+export async function createPeliculas(){
+    await fetch(`${API_URL}/newPelicula`,{
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
 }
 
-async function EditarPelicula() {
-    
+export async function updatePeliculas(id,data) {
+    await fetch(`${API_URL}/updatePeliculas/${id}`, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+}
+
+export async function DeletePelicula(id){
+    await fetch(`${API_URL}/DeletePelicula${id}`,{
+        method: "DELETE"
+    })
 }
